@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --color-hud: #0d1524;
+  --color-paper: #f4f7fc;
+  --color-amber: #ffb547;
+  --color-gold: #ff9e5e;
+  --color-teal: #1c8c9e;
+  --color-aqua: #7fe6ef;
+  --color-terra: #e05a47;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #0d1524;
+  color: #f4f7fc;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+.glass {
+  background: rgba(13, 21, 36, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+}
+
+.hud-btn {
+  @apply flex h-9 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 font-display text-xs font-semibold text-paper/85 transition-colors duration-150 hover:bg-white/10 hover:text-paper;
+}
+
+.hud-pill {
+  @apply flex h-9 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg px-3 font-display text-xs font-semibold text-paper/85 transition-colors duration-150 hover:bg-white/10 hover:text-paper;
+}
+
+.hud-pill-active {
+  @apply bg-amber text-hud hover:bg-amber hover:text-hud;
+}
+
+kbd {
+  @apply rounded-md border border-white/15 bg-white/10 px-1.5 py-0.5 font-mono text-[10px] font-medium text-paper;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.toast {
+  animation: toast-in 220ms ease-out both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.fade-in {
+  animation: fade-in 400ms ease-out both;
+}
+
+.no-select {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast,
+  .fade-in {
+    animation: none;
+  }
+}
